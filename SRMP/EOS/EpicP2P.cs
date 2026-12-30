@@ -190,11 +190,14 @@ namespace SRMultiplayer.EpicSDK
 
         protected void SendDataInternal(ProductUserId receiverUserId, byte[] data, PacketReliability packetReliability = PacketReliability.ReliableOrdered)//, byte channel = 0)
         {
+            var localUserId = EpicApplication.Instance?.Authentication?.ProductUserId;
+            if (receiverUserId == null || localUserId == null || receiverUserId == localUserId) return;
+
             var sendPacketOptions = new SendPacketOptions()
             {
                 AllowDelayedDelivery = false,
                 DisableAutoAcceptConnection = true,
-                LocalUserId = EpicApplication.Instance.Authentication.ProductUserId,
+                LocalUserId = localUserId,
                 Reliability = packetReliability,
                 Channel = 0,
                 RemoteUserId = receiverUserId,
